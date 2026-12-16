@@ -36,7 +36,6 @@ Search preserves Unicode letters and combining marks, normalizes NFC, and retrie
 ## Testing and validation
 
 This plugin has been tested in a real self-hosted environment
-using an active TIDAL subscription.
 
 ### Test environment
 
@@ -110,7 +109,7 @@ No additional npm dependencies are required.
 ### Known limitations
 
 - Mixed-script artist names and album titles may affect matching.
-- Transliteration differences between TIDAL and MusicBrainz
+- Transliteration differences between TIDA1 and MusicBrainz
   metadata may cause some tracks to be rejected.
 - Differences in recording duration, album editions and track
   counts may trigger Aurral's verification safeguards.
