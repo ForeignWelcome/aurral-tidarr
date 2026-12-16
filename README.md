@@ -33,6 +33,110 @@ Search preserves Unicode letters and combining marks, normalizes NFC, and retrie
 
 ## Development
 
-Use Node.js 26. Run `node --test` from the repository root. No external dependencies. Edit shared logic in tidarr-tracks/client.mjs and run `node sync.mjs` before testing. Each installed plugin is self-contained. Bump both manifest versions for shared changes. Publish a stable GitHub release with one ZIP containing both plugin folders after testing. The repository ZIP can also be used during development. Report bugs with component versions, request type, sanitized logs and expected versus actual track counts. Never post keys or raw settings responses.
+## Testing and validation
 
-See [compatibility notes](COMPATIBILITY.md) and the [MIT license](LICENSE).
+This plugin has been tested in a real self-hosted environment
+using an active TIDAL subscription.
+
+### Test environment
+
+| Component | Environment |
+| --- | --- |
+| Operating system | TrueNAS SCALE |
+| Deployment | Docker |
+| Music discovery and management | Aurral |
+| Download backend | Tidarr (TIDDL) |
+| Music streaming | Navidrome |
+| Plugin versions | 0.2.0 and 0.2.1 |
+| Built-in Tidarr integration | Disabled during plugin testing |
+
+### Live integration tests
+
+| Test | Status |
+| --- | --- |
+| Individual track download | ✅ Passed |
+| Download a single track from a multi-track album | ✅ Passed |
+| Add a song to a new playlist | ✅ Passed |
+| Add a song to an existing playlist | ✅ Passed |
+| Full album download through a single API request | ✅ Passed |
+| 12-track album download | ✅ Passed |
+| Simultaneous individual track downloads | ✅ Passed |
+| Independent download job identifiers | ✅ Passed |
+| Download cancellation directly from Aurral | ✅ Passed |
+| Invalid API key detection | ✅ Passed |
+| Invalid download directory detection | ✅ Passed |
+| Shared download directory cleanup | ✅ Passed |
+| ReplayGain processing through Tidarr | ✅ Passed |
+| File ownership and permissions | ✅ Passed |
+| 16-bit / 44.1 kHz FLAC downloads | ✅ Passed |
+| 24-bit / 44.1 kHz FLAC downloads | ✅ Passed |
+| 24-bit / 48 kHz FLAC downloads | ✅ Passed |
+| Aurral library import | ✅ Passed |
+| Navidrome library detection | ✅ Passed |
+| Album-only source isolation from playlist requests | ✅ Passed |
+| Arabic artist and album metadata | ⚠️ Partial success |
+| Album completion with previously downloaded tracks | ⚠️ Further testing required |
+| Japanese and mixed-script filename verification | 🧪 Fixed in v0.2.1, pending live retest |
+
+### Automated tests
+
+All 14 standalone automated tests passed on v0.2.1.
+
+| Test | Status |
+| --- | --- |
+| Track search and download requests | ✅ Passed |
+| Album search and download requests | ✅ Passed |
+| Search result deduplication | ✅ Passed |
+| Album track count validation | ✅ Passed |
+| Multi-disc album staging | ✅ Passed |
+| Quality limits and upgrade filtering | ✅ Passed |
+| Unicode and non-Latin character preservation | ✅ Passed |
+| Bilingual search fallback | ✅ Passed |
+| Japanese filename preservation | ✅ Passed |
+| Concurrent download isolation | ✅ Passed |
+| Download cancellation and cleanup | ✅ Passed |
+| Missing, empty and unexpected audio files | ✅ Passed |
+| Symbolic link rejection | ✅ Passed |
+| Invalid download job identifiers | ✅ Passed |
+| Temporary service failures and rate limiting | ✅ Passed |
+| Authentication and configuration validation | ✅ Passed |
+
+Run the automated tests locally using:
+
+    node --test
+
+No additional npm dependencies are required.
+
+### Known limitations
+
+- Mixed-script artist names and album titles may affect matching.
+- Transliteration differences between TIDAL and MusicBrainz
+  metadata may cause some tracks to be rejected.
+- Differences in recording duration, album editions and track
+  counts may trigger Aurral's verification safeguards.
+- Requesting an entire album containing previously downloaded
+  tracks may result in those tracks being downloaded again.
+- Final recording verification and library import are handled
+  by Aurral's matching and import pipeline.
+- The plugin currently depends on Tidarr's native API and
+  shared download directory behavior.
+
+### Related Aurral issues
+
+The following issues were considered during development and testing:
+
+- [#2528 – Mixed-script recording matching](https://github.com/lklynet/aurral/issues/2528)
+- [#2450 – Exact album rejected during automatic search](https://github.com/lklynet/aurral/issues/2450)
+- [#2563 – Recording duration and ISRC verification](https://github.com/lklynet/aurral/issues/2563)
+- [#2526 – Hindi search query fragmentation](https://github.com/lklynet/aurral/issues/2526)
+- [#2303 – Album track order and artist credit differences](https://github.com/lklynet/aurral/issues/2303)
+- [#909 – Non-Latin title matching](https://github.com/lklynet/aurral/issues/909)
+- [#1750 – Downloading an entire album for a single track](https://github.com/lklynet/aurral/issues/1750)
+
+> [!NOTE]
+> Live integration testing was primarily performed on v0.2.0.
+> Version 0.2.1 includes additional filename preservation fixes
+> and automated regression tests.
+>
+> This project is currently a community beta. Additional testing,
+> feedback and contributions are welcome.
