@@ -48,3 +48,22 @@ Use test-only settings or a disposable instance. Return to known-good settings a
 6. Test a large release on the actual storage. Watch free space and the 60-second status deadline. A job directory remaining after import needs review. Compare the exact ID against Activity and Tidarr before touching it.
 
 Before reporting success repeat a playlist request and an album request after restarting Aurral with core Tidarr disabled. Keep logs from the same time window. Remove keys, tokens, IP addresses and personal paths before posting. Include whether the failing stage was search, queue, output, staging, verification or indexing.
+
+### Aurral compatibility
+
+| Aurral version | Plugin version | Status |
+| --- | --- | --- |
+| 3.4.1 | 0.2.1 | ✅ Locally verified |
+
+Compatibility validation performed using Aurral's tagged release
+source code and Node.js 26.15.1.
+
+- [x] Plugin API compatibility
+- [x] Plugin installation and manifest validation
+- [x] Track and album source registration
+- [x] Independent track and album routing
+- [x] Download lifecycle and file staging
+- [x] Original filename preservation
+- [x] All 14 automated plugin tests passing
+
+Compatibility tests use simulated Tidarr responses.
