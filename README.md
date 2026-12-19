@@ -18,7 +18,9 @@ Community beta 0.2.1 for Aurral plugin API 1. One install link offers two indepe
 3. Drain downloads and back up your plugin folders and settings. Disable built-in Tidarr and any duplicate Tidarr indexer routes in Aurral. Keep the Tidarr server running. For an isolated trial temporarily disable other download sources too.
 4. Paste this repository's GitHub URL in Settings → Plugins → Install from a link, check it and select both plugins. For an offline install extract the release ZIP under /config/plugins while Aurral is stopped. Each plugin needs its own folder with manifest.json, index.js and client.mjs directly inside. Restart after manual changes.
 5. Enter the same Tidarr URL, API key and Aurral path in each plugin. Use a reachable URL such as http://tidarr:8484 on a shared Docker network. Protect the connection. Keep the quality limit blank to follow the server. Optional low, normal, high or max limits cannot raise a known lower server setting. Tida1 availability, your account, Atmos filtering and Aurral's quality rules still apply.
-6. Enable both plugins and both download sources. Lower priority numbers run first. Keep album exclusivity off initially so Aurral may try another source for missing tracks. Run the [acceptance checks](TESTING.md).
+6. Enable both plugins and both download sources. Lower priority numbers run first. If your Aurral version provides an album exclusivity setting,
+leave it disabled initially to allow fallback to other download
+sources for missing or incomplete albums. Run the [acceptance checks](TESTING.md).
 7. For updates, preserve the plugin IDs. Older Tidarr Tracks settings use the same keys. Verify them after the update. Configure Albums separately. In-flight core jobs, old source priorities, deny lists and remote-path mappings are not migrated.
 
 ## Architecture and limits
